@@ -182,7 +182,7 @@ header{position:sticky;top:10px;z-index:41;height:0}
 /* reels */
 .reels{grid-auto-columns:calc((100% - 64px)/5)}
 @media(max-width:1023px){.reels{grid-auto-columns:30%}}@media(max-width:640px){.reels{grid-auto-columns:62%}}
-.rl{position:relative;border-radius:var(--rad);overflow:hidden;aspect-ratio:9/16;background:#111;color:#fff}
+.rl{transform:skewX(var(--sk,0deg)) scale(var(--sz,1));position:relative;border-radius:var(--rad);overflow:hidden;aspect-ratio:9/16;background:#111;color:#fff}
 .rl video,.rl>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rl>button{position:absolute;inset:0;width:100%;z-index:1}
 .rl>button span{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
@@ -207,12 +207,19 @@ header{position:sticky;top:10px;z-index:41;height:0}
 @media(max-width:1023px){.mos{grid-template-columns:1fr}.mos .gr{min-height:460px}}
 @media(max-width:480px){.mos .inf{padding:12px 10px 14px}.mos .inf h3{font-size:15px}.mos .tr{font-size:18px}.mos .tr small{display:block}.mos .tal{padding:10px 10px 60px}.mos .pr s{display:inline-block;margin-left:4px}}
 /* reseñas */
-.nota{display:flex;align-items:center;gap:14px}.nota b{font:400 clamp(44px,6vw,72px)/1 "Dela Gothic One"}
 .est{letter-spacing:2px;font-size:18px;line-height:1.2}
-.res{display:grid;gap:14px;overflow:hidden}
-.res .cin{animation-duration:80s}
-.rs{width:min(330px,78vw);flex:none;margin-right:14px;background:var(--g1);border-radius:var(--rad);padding:22px;display:flex;flex-direction:column;gap:10px}
-.rs p{font-size:16.5px;line-height:1.42;flex:1}.rs b{font-weight:600}
+.ult{display:block;font-weight:600;font-size:14px;margin-bottom:8px;color:var(--g3)}.h2 .ro{color:var(--r)}
+.nota{display:flex;align-items:center;gap:24px;flex:none}.nota p{text-align:right;font-size:14.5px;line-height:1.35;color:var(--g3)}.nota p b{display:block;color:var(--n);font-weight:700;letter-spacing:.1em}.nota strong{color:var(--n)}
+.nota .est,.rs .est{color:#F5B301}
+.nota .btr{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1.5px solid var(--n);border-radius:99px;font-weight:600;white-space:nowrap;transition:background .25s,color .25s}
+@media(hover:hover){.nota .btr:hover{background:var(--n);color:#fff}}
+.res{align-items:start}
+.rs{margin:0;min-width:0;background:#fff;border:1px solid var(--g2);border-radius:var(--rad);padding:18px;display:flex;flex-direction:column;gap:10px}
+.rs figcaption{display:flex;align-items:center;gap:11px}.rs figcaption i{width:40px;height:40px;border-radius:50%;background:var(--n);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.rs figcaption span{min-width:0}.rs b{display:block;font-weight:700;font-size:16px;line-height:1.25}.rs small{display:block;font-size:14px;color:var(--g3)}.rs small::first-letter{text-transform:uppercase}
+.rs blockquote{margin:0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.rs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-top:4px}
+@media(max-width:640px){.nota{width:100%;justify-content:space-between;gap:12px}.nota p{text-align:left}.nota .btr{padding:0 16px}}
 @media(max-width:640px){.cabr{flex-direction:column;align-items:flex-start}}
 /* comunidad */
 .com{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
@@ -366,7 +373,7 @@ footer{background:#0b0b0b url(img/metal.webp) 50% 100%/cover;color:#fff;padding:
  </div></div></section>
 
 <section class="sec" style="padding-top:0"><div class="in">
- <div class="cab rv"><div><h2 class="h2">En movimiento</h2><p class="baj">Así quedan puestas. Tocá un video para verlo en grande.</p></div><div class="flechas" data-f="ree"></div></div>
+ <div class="cab rv"><div><h2 class="h2">En movimiento</h2><p class="baj">Así quedan puestas. Tocá un video para verlo en grande.</p></div><div class="flechas" data-g="ree"></div></div>
  <div class="car reels" id="ree"></div></div></section>
 
 <section class="num sec"><div class="in"><h2 class="h2 rv" style="margin-bottom:36px">Nos eligen todos los días</h2>
@@ -375,9 +382,9 @@ footer{background:#0b0b0b url(img/metal.webp) 50% 100%/cover;color:#fff;padding:
 <section class="sec"><div class="in"><div class="cab rv"><h2 class="h2">Destacados</h2><a class="lk" data-t="/productos/">Ver todo</a></div>
  <div class="mos"><a class="gr" data-t="/pantalones/"><img loading="lazy" src="img/e2-2.webp" alt="Jean itachi puesto"><div><h3 class="h2" style="font-size:clamp(25px,3vw,40px)">Pantalones</h3><p>Prendas personalizadas, con la marca Destino en cada pieza.</p><span class="btn bl">Ver pantalones</span></div></a><div class="cu" id="mos"></div></div></div></section>
 
-<section class="sec" style="padding-top:0"><div class="in"><div class="cab cabr rv"><div><h2 class="h2">Ellos ya vivieron Destino</h2><p class="baj">Calidad que se nota al ponértela. Esto dicen quienes ya tienen la suya.</p></div>
- <div class="nota"><b>4,9</b><div><div class="est" aria-hidden="true">★★★★★</div>+1.000 reseñas<br><a class="lk" style="min-height:36px" href="https://destino-opiniones.pages.dev/" target="_blank" rel="noopener">Dejá tu reseña</a></div></div></div></div>
- <div class="res" id="res"></div></section>
+<section class="sec" style="padding-top:0"><div class="in"><div class="cab cabr rv"><div><span class="ult">Últimas reseñas</span><h2 class="h2">Ellos ya compraron en <span class="ro">destino</span></h2></div>
+ <div class="nota"><p><b>EXCELENTE</b><span class="est" aria-hidden="true">★★★★★</span><br><strong>4,9</strong> · +1.000 reseñas</p><a class="btr" href="https://destino-opiniones.pages.dev/" target="_blank" rel="noopener">Dejá tu reseña</a></div></div>
+ <div class="car res" id="res"></div></div></section>
 
 <section class="sec" style="padding-top:0"><div class="in"><div class="cab rv"><h2 class="h2">La calle lo lleva puesto</h2></div>
  <div class="com" id="com"></div></div></section>
@@ -406,6 +413,6 @@ footer{background:#0b0b0b url(img/metal.webp) 50% 100%/cover;color:#fff;padding:
 <div id="bus" role="dialog" aria-label="Buscador"><div class="in"><div class="bi"><svg class="i"><use href="#lupa"/></svg><input id="bq" type="search" placeholder="Buscá una prenda" aria-label="Buscá una prenda" autocomplete="off"><button class="ico" data-ci aria-label="Cerrar"><svg class="i"><use href="#x"/></svg></button></div><div class="br" id="br"></div></div></div>
 <div id="mod" role="dialog" aria-label="Video"><div class="cj"><video id="mv" loop playsinline controls></video></div><button class="ico x" id="mx" aria-label="Cerrar video"><svg class="i"><use href="#x"/></svg></button></div>
 <div id="avi" role="status"></div>
-<script src="datos.js"></script>
-<script src="app.js"></script>
+<script src="datos.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body></html>

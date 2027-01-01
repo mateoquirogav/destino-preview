@@ -36,7 +36,7 @@ function pone(el,ids){el.innerHTML=ids.map(function(i){return tarjeta(by[i])}).j
 id('minis').innerHTML=['o6','e1','r0'].map(function(i){var p=by[i];return'<a class="mini" href="'+p.u+'" target="_blank" rel="noopener"><img src="img/'+i+'-'+p.f[0]+'.webp" alt=""><div><b>'+p.n+'</b><span>'+pesos(p.p*.8)+' con transferencia</span></div></a>'}).join('');
 
 /* categorías */
-var C=[['camperas','Camperas','/camperas/',['o4-0','o1-1'],['o6','o1','o4','e0'],'img/o3-1.webp'],['pantalones','Pantalones','/pantalones/',['e6-1','e1-0'],['e1','e6','e5','e3'],'img/e2-1.webp'],['bermudas','Bermudas','/bermudas/',['b1-0','b2-0'],['b0','b1','b2','b3'],'img/cat-bermudas1.webp'],['remeras','Remeras','/remeras1/',['r1-0','r0-0'],['r0','r1','r2','r3'],'img/r0-1.webp'],['deportivo','Deportivo','/deportivo1/',['d1-0','d0-1'],['d1','d0','d2','d3'],'img/cat-deportivo1.webp']];
+var C=[['camperas','Camperas','/camperas/',['o4-0','o1-1'],['o6','o1','o4','e0'],'img/cat-camperas1.webp'],['pantalones','Pantalones','/pantalones/',['e6-1','e1-0'],['e1','e6','e5','e3'],'img/e2-1.webp'],['bermudas','Bermudas','/bermudas/',['b1-0','b2-0'],['b0','b1','b2','b3'],'img/cat-bermudas1.webp'],['remeras','Remeras','/remeras1/',['r1-0','r0-0'],['r0','r1','r2','r3'],'img/r0-1.webp'],['deportivo','Deportivo','/deportivo1/',['d1-0','d0-1'],['d1','d0','d2','d3'],'img/cat-deportivo1.webp']];
 id('circ').innerHTML=C.map(function(c,i){return'<button role="tab" aria-selected="'+!i+'" data-i="'+i+'"><span class="cir"><img src="img/'+c[3][0]+'.webp" alt=""><img src="img/'+c[3][1]+'.webp" alt=""></span>'+c[1]+'</button>'}).join('');
 function cat(i){var c=C[i];$$('#circ button').forEach(function(b,k){b.setAttribute('aria-selected',k===i)});pone(id('cprod'),c[4]);id('cprod').scrollLeft=0;var v=id('cver');v.textContent='Ver todo en '+c[1].toLowerCase();v.href=T+c[2];v.target='_blank';v.rel='noopener'}
 cat(0);id('circ').addEventListener('click',function(e){var b=e.target.closest('button');if(b)cat(+b.dataset.i)});
@@ -58,12 +58,41 @@ id('ree').addEventListener('click',function(e){var b=e.target.closest('[data-v]'
 mod.addEventListener('click',function(e){if(e.target===mod||e.target.closest('#mx'))cierraM()});
 
 /* flechas */
-$$('.flechas').forEach(function(f){var c=id(f.dataset.f);f.innerHTML='<button class="ico" aria-label="Anterior">'+ic('at')+'</button><button class="ico" aria-label="Siguiente">'+ic('fl')+'</button>';var b=$$('button',f);function v(){b[0].disabled=c.scrollLeft<4;b[1].disabled=c.scrollLeft+c.clientWidth>c.scrollWidth-4}
+$$('.flechas[data-f]').forEach(function(f){var c=id(f.dataset.f);f.innerHTML='<button class="ico" aria-label="Anterior">'+ic('at')+'</button><button class="ico" aria-label="Siguiente">'+ic('fl')+'</button>';var b=$$('button',f);function v(){b[0].disabled=c.scrollLeft<4;b[1].disabled=c.scrollLeft+c.clientWidth>c.scrollWidth-4}
  b.forEach(function(x,i){x.onclick=function(){c.scrollBy({left:(i?1:-1)*c.clientWidth*.75,behavior:calmo?'auto':'smooth'})}});c.addEventListener('scroll',v,{passive:true});addEventListener('resize',v);v()});
 
 /* reseñas, comunidad, locales, preguntas */
-var RS=[['La calidad es excelente y el servicio súper rápido. Definitivamente volvería a comprar.','Rodrigo'],['Hermosa campera, me encantó. Recomiendo 100% ♥️','Ana Castiglia'],['Muy buena calidad, es igual a las fotos.','Mateo Delissio'],['Muy buena campera. Excelente y abrigada, la recomiendo.','Claudio'],['100/10, enamorada de la campera.','Cristina'],['Muy buena compra, recomiendo 100%.','Tiago'],['Detalles y calidad 100%.','Santiago'],['La mejor campera de la web 🔥','Samu'],['Siempre compro en el local, atención 10/10.','Esteban'],['100% recomendable.','Federico'],['Las mejores prendas, acá.','Bruno'],['Las camperas son top de esta marca 🔥','Matías']];
-id('res').innerHTML=[RS.slice(0,6),RS.slice(6)].map(function(g,i){var h=g.map(function(r){return'<figure class="rs"><div class="est" aria-label="5 de 5">★★★★★</div><p>'+r[0]+'</p><b>'+r[1]+'</b></figure>'}).join('');return'<div class="cin'+(i?' rev':'')+'"><div>'+h+'</div><div aria-hidden="true">'+h+'</div></div>'}).join('');
+/* reseñas: las mismas que están hoy en la tienda */
+var RS=[["Bruno N.","Jean Caps","¡Estoy muy satisfecho, se convirtió en mis pantalones favoritos!","rs-bruno"],["Cristina B.","Campera DSN Cross","1000/10. ¡Quedé re enamorada de la campera! Lo recomiendo sinceramente.","rs-cristina"],["Federico G.","Campera Leverk","Excelente servicio, muy buena calidad.","rs-federico"],["Julia C.","Jean Daga","Excelente producto, muy suave la tela y cómodo. Fiel al talle, tiro medio-alto ideal.","rs-julia"],["Martina P.","Campera Leverk","Hermosas las tres camperas que compré: buena calidad, son calentitas y los estampados una locura.","rs-martina1"],["Gimena B.","Zip negro","¡Excelente producto! Llegó a tiempo. ¡Todo bárbaro!","rs-gimena"],["Tobías O.","Campera Vulturie","Nada que criticar: muy buena calidad, buen talle, cómoda y muy linda.","rs-tobias"],["Joaquín B.","Campera Leverk","¡Excelente ropa! Muy buena calidad y silueta.","rs-joaquin"],["Nahuel B.","Remera Hater","Excelente calidad, lo recomiendo 100%.","rs-nahuel"],["Mónica V.","Jean Caos","Excelente producto y calidad, lo recomiendo.","rs-monica"],["Martina P.","Campera Firecamo","Hermosa, súper calentita y fuera de lo normal.","rs-martina2"],["Jason S.","Pantalón Wester","¡Muy buenos pantalones! Excelente calidad y calce perfecto, súper recomendados.",""],["Natalia A.","Campera","Excelentes productos. Muy linda la ropa y rapidez en el envío. Volveré a comprar.",""],["Graciela R.","Jean Sakura","Mi hijo eligió el modelo, le queda muy lindo. Muy buena calidad.",""],["Claudio B.","Campera Firecamo","Muy buena campera. Excelente, muy abrigada. La recomiendo.",""],["Rodrigo","pantalon real camoo","La calidad es excelente y el servicio súper rápido. Definitivamente volvería a comprar.",""],["Claudio","campera san destiny","Muy buena campera. Excelente y abrigada, la recomiendo.",""],["Ana Castiglia","campera fulham","Hermosa campera, me encantó. Recomiendo 100% ♥️",""],["Tiago","jean itachi","Muy buena compra, recomiendo 100%.",""],["Mateo Delissio","bermuda kai","Muy buena calidad, es igual a las fotos.",""],["Cristina","campera fashiosweek","100/10, enamorada de la campera.",""],["Santiago","bermuda sakura","Detalles y calidad 100%.",""],["Samu","campera destino","La mejor campera de la web 🔥",""],["Esteban","jean bershk","Siempre compro en el local, atención 10/10.",""],["Federico","campera destino","100% recomendable.",""],["Bruno","jean raw","Las mejores prendas, acá.",""],["Matías","campera dsncross","Las camperas son top de esta marca 🔥",""]];
+id('res').innerHTML=RS.map(function(r){return'<figure class="rs"><figcaption><i aria-hidden="true">'+r[0].charAt(0)+'</i><span><b>'+r[0]+'</b><small>'+r[1]+'</small></span></figcaption><div class="est" role="img" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>'+r[2]+'</blockquote>'+(r[3]?'<img loading="lazy" src="img/'+r[3]+'.webp" alt="Foto de '+r[0]+' con su compra">':'')+'</figure>'}).join('');
+
+/* carrusel que avanza solo, de a uno y en bucle */
+function desliza(c,o){
+ var n=c.children.length,k=Math.min(n,o.copias),i,anda=false,quieto=0,seVe=false,dedo=false;
+ for(i=0;i<k;i++){var x=c.children[i].cloneNode(true);x.setAttribute('aria-hidden','true');$$('a,button',x).forEach(function(e){e.tabIndex=-1});c.appendChild(x)}
+ var h=c.children;
+ function paso(){return h[1].offsetLeft-h[0].offsetLeft}
+ function largo(){return h[n].offsetLeft-h[0].offsetLeft}
+ function salta(a){var de=a>0?0:n,en=a>0?n:0;if(o.video)for(i=0;i<k;i++){var v=$('video',h[de+i]),w=$('video',h[en+i]);if(w.src&&v.readyState)w.currentTime=v.currentTime}c.scrollLeft+=a}
+ function mueve(d){
+  if(anda)return;var p=paso(),W=largo();c.style.scrollSnapType='none';
+  if(d>0&&c.scrollLeft>=W-2)salta(-W);if(d<0&&c.scrollLeft<p-2)salta(W);
+  var a=c.scrollLeft,b=(Math.round(a/p)+d)*p,t0=0;
+  if(calmo){c.scrollLeft=b;c.style.scrollSnapType='';return}
+  anda=true;requestAnimationFrame(function f(t){t0=t0||t;
+   var u=Math.min(1,(t-t0)/o.dura),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,vel=Math.sin(Math.PI*u);vel*=vel;
+   c.scrollLeft=a+(b-a)*e;if(o.swoosh){c.style.setProperty('--sk',(-3.2*d*vel).toFixed(2)+'deg');c.style.setProperty('--sz',(1-.035*vel).toFixed(4))}
+   if(u<1)requestAnimationFrame(f);else{anda=false;c.style.scrollSnapType=''}})}
+ function toca(ms){quieto=Math.max(quieto,Date.now()+ms)}
+ c.addEventListener('touchstart',function(){dedo=true},{passive:true});['touchend','touchcancel'].forEach(function(e){c.addEventListener(e,function(){dedo=false;toca(5000)},{passive:true})});
+ c.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))toca(5000)},{passive:true});
+ c.addEventListener('mousemove',function(){toca(1800)},{passive:true});
+ new IntersectionObserver(function(es){seVe=es[0].isIntersecting;if(seVe)toca(1200)},{threshold:.4}).observe(c);
+ if(!calmo)setInterval(function(){if(seVe&&!D.hidden&&!dedo&&!anda&&Date.now()>quieto&&!mod.classList.contains('on')&&!c.contains(D.querySelector(':focus-visible'))){mueve(1);toca(o.cada)}},200);
+ var f=$('.flechas[data-g="'+c.id+'"]');if(f){f.innerHTML='<button class="ico" aria-label="Anterior">'+ic('at')+'</button><button class="ico" aria-label="Siguiente">'+ic('fl')+'</button>';$$('button',f).forEach(function(b,j){b.onclick=function(){toca(5000);mueve(j?1:-1)}})}
+}
+desliza(id('ree'),{copias:6,dura:900,cada:3400,swoosh:true,video:true});
+desliza(id('res'),{copias:6,dura:800,cada:3000});
 var IG='https://www.instagram.com/destinoclothes.ok/';
 id('com').innerHTML=['c2','c6','c8','c4','c3'].map(function(c){return'<a href="'+IG+'" target="_blank" rel="noopener" aria-label="Ver Instagram de Destino"><img loading="lazy" src="img/'+c+'.webp" alt="Cliente con ropa de Destino"></a>'}).join('')+'<a class="ig" href="'+IG+'" target="_blank" rel="noopener">'+ic('ig')+'@destinoclothes.ok<small>242 mil seguidores</small></a>';
 id('loc').innerHTML=[['Obelisco','Av. Corrientes 640','Galería Central, local 14'],['Caballito','Av. Rivadavia 4975','Galería París, local 67']].map(function(l){var q=encodeURIComponent(l[1]+', Buenos Aires');return'<div class="lo rv"><div class="mapa" data-m="https://maps.google.com/maps?q='+q+'&z=16&output=embed" data-n="'+l[0]+'"></div><div class="t"><div><h3>Destino '+l[0]+'</h3><p>'+l[1]+'<br>'+l[2]+'</p></div><a class="btn ne" href="https://www.google.com/maps/dir/?api=1&destination='+q+'" target="_blank" rel="noopener">Cómo llegar</a></div></div>'}).join('');
